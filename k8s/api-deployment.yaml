@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: api
+  name: api
+  namespace: notes
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+      - image: postgrest/postgrest:v12.2.3
+        name: postgrest
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name:  api-config
+        - secretRef:
+            name:  api-secret
+        resources:
+          requests:
+            cpu:  100m
